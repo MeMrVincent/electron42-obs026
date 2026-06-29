@@ -1,0 +1,48 @@
+{
+  "name": "electron45-obs026-v2",
+  "version": "2.0.0",
+  "description": "Electron screen capture to OBS virtual camera compatibility demo， , version 2.0",
+  "main": "main.js",
+  "private": true,
+  "type": "commonjs",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js",
+    "package": "electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "@streamlabs/obs-studio-node": "file:vendor/obs-studio-node"
+  },
+  "devDependencies": {
+    "electron": "42.5.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.Demo.electron42.obs026",
+    "productName": "Electron42 OBS 0.26 Demo",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "html/**/*",
+      "package.json",
+      "vendor/obs-studio-node/**/*"
+    ],
+    "asarUnpack": [
+      "vendor/obs-studio-node/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

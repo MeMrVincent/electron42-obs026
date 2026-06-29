@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electron 42 + OBS 0.26</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="home">
+  <main class="home-view">
+    <section class="home-panel">
+      <p class="eyebrow">Electron + OBS Virtual Camera</p>
+      <h1>画面を OBS 仮想カメラへ配信</h1>
+      <p id="system-text" class="system-text">実行環境を読み込み中...</p>
+      <p id="status-text" class="status-text">録画モードは停止中</p>
+      <button id="start-record-btn" class="start-button" type="button">録画開始</button>
+    </section>
+  </main>
+
+  <main class="recording-view">
+    <video id="preview-video" class="preview-stage" autoplay muted playsinline></video>
+    <footer class="recording-footer">
+      <p id="recording-status-text" class="recording-status-text">録画中...</p>
+      <button id="stop-record-btn" class="stop-button" type="button">録画停止</button>
+    </footer>
+  </main>
+
+  <script src="../renderer.js"></script>
+</body>
+</html>

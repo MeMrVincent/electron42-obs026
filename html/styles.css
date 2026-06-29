@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  background: #0b1020;
+  color: #eef2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    linear-gradient(135deg, rgba(25, 83, 95, 0.38), transparent 42%),
+    linear-gradient(215deg, rgba(120, 57, 47, 0.28), transparent 38%),
+    #0b1020;
+}
+
+button {
+  font: inherit;
+}
+
+.home-view,
+.recording-view {
+  width: 100vw;
+  height: 100vh;
+}
+
+.home-view {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.home-panel {
+  width: min(560px, 100%);
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.84);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #67e8f9;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  line-height: 1.18;
+}
+
+.system-text,
+.status-text {
+  margin: 0 0 12px;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.status-text {
+  color: #fde68a;
+}
+
+.start-button,
+.stop-button {
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.start-button {
+  width: 180px;
+  height: 46px;
+  margin-top: 12px;
+  background: #0f766e;
+}
+
+.start-button:hover {
+  background: #0d9488;
+}
+
+/* 录屏视图：video 填满上方，footer 固定在下方 */
+.recording-view {
+  display: none;
+  flex-direction: column;
+  background: #020617;
+}
+
+/* 预览 video 标签撑满可用空间，等比裁切 */
+.preview-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #020617;
+  object-fit: contain;
+  display: block;
+}
+
+.recording-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 72px;
+  flex: 0 0 72px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.96);
+}
+
+.recording-status-text {
+  margin: 0;
+  color: #fde68a;
+  font-size: 13px;
+}
+
+.stop-button {
+  min-width: 148px;
+  height: 46px;
+  padding: 0 26px;
+  background: #dc2626;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.24);
+}
+
+.stop-button:hover {
+  background: #ef4444;
+}
+
+.start-button:disabled,
+.stop-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+body[data-mode="recording"] .home-view {
+  display: none;
+}
+
+body[data-mode="recording"] .recording-view {
+  display: flex;
+}

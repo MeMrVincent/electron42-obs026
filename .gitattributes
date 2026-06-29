@@ -1,0 +1,2 @@
+vendor/obs-studio-node/obs-plugins/64bit/libcef.dll filter=lfs diff=lfs merge=lfs -text
+vendor/obs-studio-node/obs-plugins/64bit/mediasoup-connector.pdb filter=lfs diff=lfs merge=lfs -text

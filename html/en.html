@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electron 42 + OBS 0.26</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="home">
+  <main class="home-view">
+    <section class="home-panel">
+      <p class="eyebrow">Electron + OBS Virtual Camera</p>
+      <h1>Screen Streaming to OBS Virtual Camera</h1>
+      <p id="system-text" class="system-text">Reading runtime environment...</p>
+      <p id="status-text" class="status-text">Recording mode is idle</p>
+      <button id="start-record-btn" class="start-button" type="button">Start Recording</button>
+    </section>
+  </main>
+
+  <main class="recording-view">
+    <video id="preview-video" class="preview-stage" autoplay muted playsinline></video>
+    <footer class="recording-footer">
+      <p id="recording-status-text" class="recording-status-text">Recording in progress...</p>
+      <button id="stop-record-btn" class="stop-button" type="button">Stop Recording</button>
+    </footer>
+  </main>
+
+  <script src="../renderer.js"></script>
+</body>
+</html>
